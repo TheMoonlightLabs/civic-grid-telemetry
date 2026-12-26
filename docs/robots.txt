@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://themoonlightlabs.github.io/civic-grid-telemetry/sitemap.xml
