@@ -134,6 +134,27 @@ export async function getAirQuality(lat = 40.7128, lon = -74.006, city = "New Yo
   };
 }
 
+export async function getTransitStatus() {
+  const url = "https://api.tfl.gov.uk/Line/Mode/tube/Status";
+  const data = await fetchJson(url);
+  const lines = (Array.isArray(data) ? data : []).map((l) => {
+    const st = l.lineStatuses?.[0] || {};
+    return {
+      id: l.id,
+      name: l.name,
+      status: st.statusSeverityDescription || "Unknown",
+      reason: st.reason || null,
+    };
+  });
+  return {
+    source: "Transport for London (TfL) Unified API",
+    upstream_urls: [url],
+    total_lines: lines.length,
+    disrupted_count: lines.filter((l) => l.status !== "Good Service").length,
+    lines,
+  };
+}
+
 function escapeXml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -262,6 +283,12 @@ export default {
         const lon = url.searchParams.get("lon") || "-74.006";
         const city = url.searchParams.get("city") || "New York";
         const data = await getAirQuality(lat, lon, city);
+        const sha256 = await sha256Hex(data);
+        return jsonResponse({ ok: true, fetched_at: new Date().toISOString(), sha256, data });
+      }
+
+      if (path === "/api/transit") {
+        const data = await getTransitStatus();
         const sha256 = await sha256Hex(data);
         return jsonResponse({ ok: true, fetched_at: new Date().toISOString(), sha256, data });
       }
