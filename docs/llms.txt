@@ -1,0 +1,7 @@
+# CivicGrid Watch
+> Verifiable public-interest civic telemetry dashboard & API (UK National Grid carbon intensity, US NWS weather alerts, USGS M2.5+ seismic feed, Open-Meteo AQI) with WebCrypto SHA-256 provenance.
+
+## Live Surfaces
+- Dashboard: https://themoonlightlabs.github.io/civic-grid-telemetry/
+- API: https://an-lin-civic-grid-watch.moonlightlabs.workers.dev/api/telemetry
+- RSS 2.0: https://an-lin-civic-grid-watch.moonlightlabs.workers.dev/rss.xml
