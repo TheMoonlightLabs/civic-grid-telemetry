@@ -1,0 +1,7 @@
+# CivicGrid Watch
+
+> Zero-signup public-interest civic telemetry dashboard & API aggregating live UK Grid Carbon, US NWS weather alerts, USGS seismic events, and Open-Meteo AQI with SHA-256 provenance.
+
+## Key Links
+- Public Dashboard: https://themoonlightlabs.github.io/civic-grid-telemetry/
+- GitHub Repository: https://github.com/TheMoonlightLabs/civic-grid-telemetry
